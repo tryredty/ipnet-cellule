@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cellule d'Écoute - IPNET Institute of Technology</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --ipnet-blue-main: #3539CD;
+            --ipnet-blue-light: #6163D7;
+            --ipnet-blue-dark: #0314C6;
+            --ipnet-white: #FFFFFF;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #333333;
+            --text-color: #333333;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.12);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        
+        body {
+            background-color: var(--ipnet-white);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header amélioré */
+        header {
+            background-color: var(--ipnet-white);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+        
+        .logo img {
+            height: 65px;
+            width: auto;
+            transition: var(--transition);
+        }
+        
+        .logo:hover img {
+            transform: scale(1.05);
+        }
+        
+        .logo-text h1 {
+            color: var(--ipnet-blue-main);
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .logo-text p {
+            color: var(--ipnet-blue-light);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        /* Navigation améliorée */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--ipnet-blue-main);
+            font-weight: 600;
+            padding: 8px 0;
+            position: relative;
+            transition: var(--transition);
+            font-size: 1.05rem;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--ipnet-blue-dark);
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--ipnet-blue-main), var(--ipnet-blue-light));
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+        
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--ipnet-blue-main);
+            cursor: pointer;
+            padding: 5px;
+            transition: var(--transition);
+        }
+        
+        .mobile-menu-btn:hover {
+            color: var(--ipnet-blue-dark);
+            transform: rotate(90deg);
+        }
+        
+        /* Hero Section améliorée */
+        .hero {
+            background: linear-gradient(135deg, var(--ipnet-blue-main) 0%, var(--ipnet-blue-dark) 100%);
+            color: var(--ipnet-white);
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%230314c6' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.1;
+        }
+        
+        .hero h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            margin-bottom: 25px;
+            font-weight: 700;
+            line-height: 1.3;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Boutons améliorés */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: var(--ipnet-white);
+            color: var(--ipnet-blue-main);
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1.05rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 1;
+            white-space: nowrap;
+        }
+        
+        .btn:hover {
+            background-color: var(--ipnet-white);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--ipnet-blue-main) 0%, var(--ipnet-blue-light) 100%);
+            color: var(--ipnet-white);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--ipnet-blue-dark) 0%, var(--ipnet-blue-main) 100%);
+            color: var(--ipnet-white);
+        }
+        
+        /* Sections */
+        section {
+            padding: clamp(60px, 8vw, 100px) 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: clamp(40px, 6vw, 60px);
+        }
+        
+        .section-title h2 {
+            color: var(--ipnet-blue-main);
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            margin-bottom: 15px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--ipnet-blue-main), var(--ipnet-blue-light));
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 25px auto 0;
+            font-size: 1.1rem;
+        }
+        
+        /* Features amélioré */
+        .features {
+            background-color: var(--light-gray);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: var(--ipnet-white);
+            border-radius: var(--border-radius);
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid var(--medium-gray);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--ipnet-blue-light);
+        }
+        
+        .feature-icon {
+            background: linear-gradient(135deg, var(--ipnet-blue-main) 0%, var(--ipnet-blue-light) 100%);
+            color: var(--ipnet-white);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 1.8rem;
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+        }
+        
+        .feature-card h3 {
+            color: var(--ipnet-blue-main);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+        
+        /* Form amélioré */
+        .submit-form {
+            background-color: var(--ipnet-white);
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--ipnet-white);
+            padding: clamp(30px, 5vw, 50px);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--medium-gray);
+        }
+        
+        .form-group {
+            margin-bottom: 30px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--ipnet-blue-main);
+            font-size: 1.05rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--medium-gray);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--light-gray);
+        }
+        
+        .form-control:focus {
+            border-color: var(--ipnet-blue-light);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(53, 57, 205, 0.1);
+            background-color: var(--ipnet-white);
+        }
+        
+        textarea.form-control {
+            min-height: 180px;
+            resize: vertical;
+        }
+        
+        .form-note {
+            background: linear-gradient(135deg, rgba(53, 57, 205, 0.05) 0%, rgba(97, 99, 215, 0.05) 100%);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin: 30px 0;
+            font-size: 0.95rem;
+            border-left: 4px solid var(--ipnet-blue-main);
+        }
+        
+        .form-note i {
+            color: var(--ipnet-blue-main);
+            margin-right: 10px;
+        }
+        
+        /* Meetings Section améliorée */
+        .meetings-info {
+            background-color: var(--ipnet-white);
+            padding: clamp(30px, 5vw, 50px);
+            border-radius: var(--border-radius);
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--medium-gray);
+        }
+        
+        .meeting-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .meeting-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: var(--border-radius);
+            background: linear-gradient(135deg, rgba(53, 57, 205, 0.05) 0%, rgba(97, 99, 215, 0.05) 100%);
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+        
+        .meeting-card:hover {
+            border-color: var(--ipnet-blue-light);
+            transform: translateY(-5px);
+        }
+        
+        .meeting-card i {
+            font-size: 2.5rem;
+            color: var(--ipnet-blue-main);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+        
+        .meeting-card:hover i {
+            transform: scale(1.1);
+        }
+        
+        .meeting-card h3 {
+            color: var(--ipnet-blue-main);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .meeting-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .meeting-description {
+            margin-top: 40px;
+        }
+        
+        .meeting-description h3 {
+            color: var(--ipnet-blue-main);
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+        
+        .meeting-description p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        
+        /* Footer amélioré */
+        footer {
+            background: linear-gradient(135deg, var(--ipnet-blue-main) 0%, var(--ipnet-blue-dark) 100%);
+            color: var(--ipnet-white);
+            padding: 70px 0 30px;
+            position: relative;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--ipnet-blue-light), var(--ipnet-white), var(--ipnet-blue-light));
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            color: var(--ipnet-white);
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--ipnet-white);
+            border-radius: 2px;
+        }
+        
+        .footer-column p {
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.7;
+        }
+        
+        .footer-column i {
+            margin-right: 10px;
+            width: 20px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--ipnet-white);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--ipnet-white);
+            color: var(--ipnet-blue-main);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+        
+        /* Modal amélioré */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background-color: var(--ipnet-white);
+            padding: clamp(30px, 5vw, 50px);
+            border-radius: var(--border-radius);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            animation: slideUp 0.4s ease;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-content i {
+            font-size: 4rem;
+            color: var(--ipnet-blue-main);
+            margin-bottom: 25px;
+        }
+        
+        .modal-content h3 {
+            color: var(--ipnet-blue-main);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .modal-content p {
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+        
+        /* Responsive Design amélioré */
+        @media (max-width: 992px) {
+            .container {
+                padding: 0 30px;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 15px 0;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background-color: var(--ipnet-white);
+                flex-direction: column;
+                gap: 0;
+                width: 100%;
+                display: none;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                border-radius: 0 0 var(--border-radius) var(--border-radius);
+                padding: 20px 0;
+                z-index: 999;
+            }
+            
+            .nav-menu.active {
+                display: flex;
+                animation: slideDown 0.3s ease;
+            }
+            
+            @keyframes slideDown {
+                from { transform: translateY(-20px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+            
+            .nav-menu li {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .nav-menu a {
+                display: block;
+                padding: 15px 20px;
+                transition: var(--transition);
+            }
+            
+            .nav-menu a:hover {
+                background-color: rgba(53, 57, 205, 0.05);
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+                margin-bottom: 10px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .logo img {
+                height: 55px;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.4rem;
+            }
+            
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: 50px 0;
+            }
+            
+            .feature-card {
+                padding: 30px 20px;
+            }
+            
+            .meeting-details {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .form-container {
+                padding: 25px;
+            }
+            
+            .meetings-info {
+                padding: 25px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+        
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1140px;
+            }
+        }
+        
+        /* Accessibilité */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        /* Amélioration du focus pour accessibilité */
+        a:focus,
+        button:focus,
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: 3px solid var(--ipnet-blue-light);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#accueil" class="logo">
+                <img src="logo.png" alt="Logo IPNET Institute of Technology" id="logo">
+                <div class="logo-text">
+                    <h1>Cellule d'Écoute IPNET</h1>
+                    <p>Institute of Technology</p>
+                </div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu mobile" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#soumettre">Soumettre un problème</a></li>
+                <li><a href="#reunions">Réunions du Mercredi</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="container">
+            <h2>Un espace confidentiel pour parler de vos problèmes</h2>
+            <p>La cellule d'écoute de l'IPNET Institute of Technology offre un espace anonyme où les étudiants peuvent partager leurs préoccupations et recevoir du soutien.</p>
+            <a href="#soumettre" class="btn btn-primary">
+                <i class="fas fa-comment-dots"></i>
+                Parler de mon problème
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Comment ça fonctionne ?</h2>
+                <p>Un processus simple et confidentiel pour vous accompagner</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h3>Anonymat Garanti</h3>
+                    <p>Soumettez vos problèmes en toute confidentialité. Aucune information personnelle n'est requise.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Échange Bienveillant</h3>
+                    <p>Recevez des conseils et partagez vos expériences avec d'autres étudiants lors de nos réunions.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Support Émotionnel</h3>
+                    <p>Notre communauté est là pour vous écouter sans jugement et vous offrir un soutien adapté.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Submit Problem Form -->
+    <section class="submit-form" id="soumettre">
+        <div class="container">
+            <div class="section-title">
+                <h2>Parlez de votre problème</h2>
+                <p>Partagez anonymement ce qui vous préoccupe. Votre soumission sera traitée avec respect et discrétion.</p>
+            </div>
+            
+            <div class="form-container">
+                <form id="problemForm">
+                    <div class="form-group">
+                        <label for="category">Catégorie du problème</label>
+                        <select class="form-control" id="category" required>
+                            <option value="" disabled selected>Sélectionnez une catégorie</option>
+                            <option value="stress">Stress académique</option>
+                            <option value="relationnel">Problèmes relationnels</option>
+                            <option value="familial">Problèmes familiaux</option>
+                            <option value="finance">Difficultés financières</option>
+                            <option value="sante">Santé mentale</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="problemText">Décrivez votre problème</label>
+                        <textarea class="form-control" id="problemText" placeholder="Décrivez votre situation ici... Soyez aussi précis que vous le souhaitez." required></textarea>
+                    </div>
+                    
+                    <div class="form-note">
+                        <p><i class="fas fa-info-circle"></i> <strong>Note importante :</strong> Toutes les soumissions sont anonymes. Aucune information personnelle n'est collectée. En soumettant, vous acceptez que votre problème puisse être discuté (de façon anonyme) lors des réunions du mercredi pour recevoir des conseils.</p>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i>
+                        Soumettre anonymement
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meetings Section -->
+    <section class="meetings" id="reunions">
+        <div class="container">
+            <div class="section-title">
+                <h2>Réunions du Mercredi</h2>
+                <p>Rejoignez-nous chaque mercredi pour partager des expériences et recevoir des conseils</p>
+            </div>
+            
+            <div class="meetings-info">
+                <div class="meeting-details">
+                    <div class="meeting-card">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h3>Quand ?</h3>
+                        <p>Tous les mercredis<br>16h00 - 18h00</p>
+                    </div>
+                    
+                    <div class="meeting-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Où ?</h3>
+                        <p>Salle de conférence B<br>Bâtiment Principal, IPNET Institute</p>
+                    </div>
+                    
+                    <div class="meeting-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Pour qui ?</h3>
+                        <p>Tous les étudiants<br>Animation par des bénévoles</p>
+                    </div>
+                </div>
+                
+                <div class="meeting-description">
+                    <h3>À propos des réunions</h3>
+                    <p>Nos réunions hebdomadaires offrent un espace sûr où les étudiants peuvent partager leurs expériences, écouter les problèmes des autres et offrir des conseils basés sur leur propre vécu.</p>
+                    <p>Nous abordons les problèmes soumis anonymement sur ce site et encourageons le dialogue ouvert et respectueux. Chaque participant a la liberté de parler ou simplement d'écouter.</p>
+                    
+                    <div class="action-buttons">
+                        <a href="#soumettre" class="btn">
+                            <i class="fas fa-edit"></i>
+                            Soumettre un problème
+                        </a>
+                        <a href="#contact" class="btn btn-primary">
+                            <i class="fas fa-envelope"></i>
+                            Nous contacter
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Cellule d'Écoute IPNET</h3>
+                    <p>Un espace sûr et confidentiel pour les étudiants de l'IPNET Institute of Technology.</p>
+                    <p>Notre mission est de créer une communauté de soutien où chaque étudiant se sent écouté et compris.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact & Informations</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> IPNET Institute of Technology</p>
+                    <p><i class="fas fa-clock"></i> Réunions: Mercredi 16h-18h</p>
+                    <p><i class="fas fa-envelope"></i> cellule.ecoute@ipnet-institute.edu</p>
+                    <p><i class="fas fa-phone"></i> +216 XX XXX XXX</p>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Cellule d'Écoute - IPNET Institute of Technology. Tous droits réservés.</p>
+                <p>Confidentialité garantie - Aucune donnée personnelle collectée</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for submission confirmation -->
+    <div class="modal" id="confirmationModal">
+        <div class="modal-content">
+            <i class="fas fa-check-circle"></i>
+            <h3>Soumission réussie !</h3>
+            <p>Votre problème a été soumis anonymement avec succès. Merci d'avoir partagé votre expérience.</p>
+            <p>Votre soumission sera traitée avec respect et pourra être abordée (de façon anonyme) lors des réunions du mercredi pour recevoir des conseils.</p>
+            <button class="btn btn-primary" id="closeModalBtn">
+                <i class="fas fa-times"></i>
+                Fermer
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        const problemForm = document.getElementById('problemForm');
+        const confirmationModal = document.getElementById('confirmationModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        // Mobile menu toggle avec accessibilité
+        mobileMenuBtn.addEventListener('click', () => {
+            const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Fermer le menu mobile quand on clique sur un lien
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Gestion de la soumission du formulaire
+        problemForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const category = document.getElementById('category').value;
+            const problemText = document.getElementById('problemText').value;
+            
+            if (!category || !problemText.trim()) {
+                alert('Veuillez remplir tous les champs requis.');
+                return;
+            }
+            
+            // Ici, dans une vraie application, vous enverriez les données à un serveur
+            // Pour cette démo, nous allons juste simuler l'envoi
+            
+            // Reset form
+            problemForm.reset();
+            
+            // Afficher la modal de confirmation
+            confirmationModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Empêcher le défilement
+            
+            // Simuler l'envoi des données (à remplacer par un appel API réel)
+            console.log("Problème soumis :", { category, problemText });
+            
+            // Animation de succès
+            const submitBtn = problemForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-check"></i> Soumis avec succès';
+            submitBtn.style.backgroundColor = '#28a745';
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.style.backgroundColor = '';
+            }, 2000);
+        });
+
+        // Fermer la modal
+        function closeModal() {
+            confirmationModal.style.display = 'none';
+            document.body.style.overflow = 'auto'; // Réactiver le défilement
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+
+        // Fermer la modal en cliquant à l'extérieur
+        confirmationModal.addEventListener('click', (e) => {
+            if (e.target === confirmationModal) {
+                closeModal();
+            }
+        });
+
+        // Fermer la modal avec la touche Échap
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && confirmationModal.style.display === 'flex') {
+                closeModal();
+            }
+        });
+
+        // Scroll fluide pour les ancres
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Amélioration du formulaire : focus sur le premier champ invalide
+        problemForm.addEventListener('invalid', (e) => {
+            e.preventDefault();
+            const invalidField = e.target;
+            invalidField.focus();
+            invalidField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, true);
+
+        // Animation au défilement (simple)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observer les cartes de fonctionnalités
+        document.querySelectorAll('.feature-card, .meeting-card, .form-container').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+
+        // Instructions pour le logo
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("Site Cellule d'Écoute IPNET chargé");
+            console.log("Pour ajouter votre logo : remplacez 'logo.png' par le chemin de votre logo");
+            
+            // Animation d'entrée pour le hero
+            const heroContent = document.querySelector('.hero .container');
+            if (heroContent) {
+                heroContent.style.opacity = '0';
+                heroContent.style.transform = 'translateY(20px)';
+                heroContent.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                
+                setTimeout(() => {
+                    heroContent.style.opacity = '1';
+                    heroContent.style.transform = 'translateY(0)';
+                }, 300);
+            }
+        });
+    </script>
+</body>
+</html>
